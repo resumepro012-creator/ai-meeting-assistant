@@ -116,7 +116,11 @@ def _top_phrases(text: str, limit: int = 6) -> list[str]:
 
 
 def _build_sections(
-    sentences: list[tuple[int, str]], scores: list[float], topics: list[str], questions: list[str]
+    sentences: list[tuple[int, str]],
+    scores: list[float],
+    topics: list[str],
+    questions: list[str],
+    announcements: list[str],
 ) -> list[dict]:
     ranked = sorted(zip(sentences, scores, strict=False), key=lambda pair: pair[1], reverse=True)
     used: set[str] = set()
@@ -156,6 +160,9 @@ def _build_sections(
     if questions:
         sections.append({"heading": "Questions Raised in Class", "points": questions[:6]})
 
+    if announcements:
+        sections.append({"heading": "Announcements", "points": announcements})
+
     return sections
 
 
@@ -171,8 +178,26 @@ def _make_preview(summary: str, limit: int = 220) -> str:
 class ExtractiveSummarizer:
     method = EXTRACTIVE_METHOD
 
-    def generate(self, segments: list[PipelineSegment], questions: list[str]) -> GeneratedNote:
+    def generate(
+        self,
+        segments: list[PipelineSegment],
+        questions: list[str],
+        announcements: list[str] | None = None,
+    ) -> GeneratedNote:
+        announcement_texts = list(
+            dict.fromkeys(
+                re.sub(r"\s+", " ", text).strip()
+                for text in (announcements or [])
+                if text.strip()
+            )
+        )
         sentences = _usable_sentences(segments)
+        sentence_texts = {text for _position, text in sentences}
+        sentences.extend(
+            (len(segments) + index, text)
+            for index, text in enumerate(announcement_texts)
+            if text not in sentence_texts
+        )
         if not sentences:
             return GeneratedNote(
                 summary="", preview="", topics=[], sections=[], method=self.method
@@ -182,13 +207,17 @@ class ExtractiveSummarizer:
         frequencies = Counter(content_words(corpus))
         scores = _score_sentences(sentences, frequencies)
 
-        count = min(max(3, len(sentences) // 8), 7)
-        ranked = sorted(zip(sentences, scores, strict=False), key=lambda p: p[1], reverse=True)[:count]
-        ordered = sorted(ranked, key=lambda p: p[0][0])
+        count = max(min(max(3, len(sentences) // 8), 7), len(announcement_texts))
+        ranked = sorted(zip(sentences, scores, strict=False), key=lambda p: p[1], reverse=True)
+        announcement_set = set(announcement_texts)
+        required = [pair for pair in ranked if pair[0][1] in announcement_set]
+        other_ranked = [pair for pair in ranked if pair[0][1] not in announcement_set]
+        selected = required + other_ranked[: count - len(required)]
+        ordered = sorted(selected[:count], key=lambda p: p[0][0])
         summary = " ".join(text for (_pos, text), _score in ordered)
 
         topics = _top_phrases(corpus)
-        sections = _build_sections(sentences, scores, topics, questions)
+        sections = _build_sections(sentences, scores, topics, questions, announcement_texts)
         return GeneratedNote(
             summary=summary,
             preview=_make_preview(summary),
@@ -223,8 +252,16 @@ class AbstractiveSummarizer:
         words = text.split()
         return [" ".join(words[i : i + size]) for i in range(0, len(words), size)] or [text]
 
-    def generate(self, segments: list[PipelineSegment], questions: list[str]) -> GeneratedNote:
-        base = self._fallback.generate(segments, questions)  # topics/sections stay extractive
+    def generate(
+        self,
+        segments: list[PipelineSegment],
+        questions: list[str],
+        announcements: list[str] | None = None,
+    ) -> GeneratedNote:
+        announcement_texts = announcements or []
+        base = self._fallback.generate(
+            segments, questions, announcement_texts
+        )  # topics/sections stay extractive
         sentences = _usable_sentences(segments)
         corpus = " ".join(text for _pos, text in sentences)
         if not corpus:
@@ -243,6 +280,9 @@ class AbstractiveSummarizer:
                 )
                 parts.append(out[0]["summary_text"].strip())
             summary = " ".join(parts).strip()
+            for announcement in announcement_texts:
+                if announcement.casefold() not in summary.casefold():
+                    summary = f"{summary} {announcement}".strip()
         except Exception as exc:  # noqa: BLE001
             logger.warning("Abstractive summarisation failed (%s); using extractive summary.", exc)
             return base

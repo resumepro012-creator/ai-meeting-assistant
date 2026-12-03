@@ -9,7 +9,28 @@ import { Badge } from '@/components/common/Badge'
 import { Button } from '@/components/common/Button'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import * as classService from '@/services/classService'
+import type { LiveRecordingStatus } from '@/services/classService'
 import type { ClassSession } from '@/types'
+
+function describeLiveStatus(status: string): string {
+  switch (status) {
+    case 'loading_model':
+      return 'Loading the local speech model…'
+    case 'listening':
+      return 'Listening for new speech'
+    case 'processing':
+      return 'Transcribing and classifying audio…'
+    case 'lagging':
+      return 'Live transcription is behind'
+    case 'stopped':
+      return 'Live transcription stopped'
+    case 'unavailable':
+    case 'error':
+      return 'Live transcription unavailable'
+    default:
+      return 'Waiting for audio'
+  }
+}
 
 export default function JoinClass() {
   const navigate = useNavigate()
@@ -21,6 +42,8 @@ export default function JoinClass() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isEnding, setIsEnding] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [liveStatus, setLiveStatus] = useState<LiveRecordingStatus | null>(null)
+  const [livePollError, setLivePollError] = useState<string | null>(null)
   const [confirmEnd, setConfirmEnd] = useState(false)
   const [elapsed, setElapsed] = useState(0)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -31,6 +54,40 @@ export default function JoinClass() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!session || !recordingStarted) {
+      setLiveStatus(null)
+      setLivePollError(null)
+      return
+    }
+
+    let cancelled = false
+    let timeout: ReturnType<typeof setTimeout> | null = null
+    const pollLiveStatus = async () => {
+      try {
+        const status = await classService.getLiveRecordingStatus()
+        if (!cancelled) {
+          setLiveStatus(status)
+          setLivePollError(null)
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setLivePollError(
+            e instanceof Error ? e.message : 'Could not refresh live transcription status.'
+          )
+        }
+      } finally {
+        if (!cancelled) timeout = setTimeout(pollLiveStatus, 2000)
+      }
+    }
+
+    void pollLiveStatus()
+    return () => {
+      cancelled = true
+      if (timeout) clearTimeout(timeout)
+    }
+  }, [session?.id, recordingStarted])
+
   // Creates the class and either uploads the recording or starts capturing the
   // meeting's audio. The backend hands back the lecture id the Processing page
   // polls (null until the class is ended when recording).
@@ -39,16 +96,24 @@ export default function JoinClass() {
     subject,
     meetingLink,
     file,
+    recordingConsent,
   }: {
     title: string
     subject: string
     meetingLink: string
     file: File | null
+    recordingConsent: boolean
   }): Promise<string | null> => {
     setIsSubmitting(true)
     setError(null)
     try {
-      const started = await classService.startSession({ title, subject, meetingLink, file })
+      const started = await classService.startSession({
+        title,
+        subject,
+        meetingLink,
+        file,
+        recordingConsent,
+      })
       setSession(started.session)
       setLectureId(started.lectureId)
       setHasAudio(!!file)
@@ -76,13 +141,15 @@ export default function JoinClass() {
     subject,
     meetingLink,
     file,
+    recordingConsent,
   }: {
     title: string
     subject: string
     meetingLink: string
     file: File | null
+    recordingConsent: boolean
   }) => {
-    void beginSession({ title, subject, meetingLink, file })
+    void beginSession({ title, subject, meetingLink, file, recordingConsent })
   }
 
   // Fired by the form once the assistant bot has actually been admitted: the
@@ -92,11 +159,13 @@ export default function JoinClass() {
     title,
     subject,
     meetingLink,
+    recordingConsent,
   }: {
     title: string
     subject: string
     meetingLink: string
-  }) => beginSession({ title, subject, meetingLink, file: null })
+    recordingConsent: boolean
+  }) => beginSession({ title, subject, meetingLink, file: null, recordingConsent })
 
   const handleEndClass = async () => {
     if (timerRef.current) clearInterval(timerRef.current)
@@ -187,7 +256,7 @@ export default function JoinClass() {
               {hasAudio
                 ? 'Recording ready — AI will process it when you end the session.'
                 : recordingStarted
-                  ? 'The assistant is recording this class — AI will turn it into notes when you end the session.'
+                  ? 'Live transcription and classification are running — final notes are processed when you end the session.'
                   : 'No recording attached — the assistant can keep the session open while you capture the meeting.'}
             </p>
 
@@ -211,6 +280,101 @@ export default function JoinClass() {
               </div>
             </div>
 
+            {recordingStarted && (
+              <section
+                className="mt-7 border-t border-card-border pt-5 text-left"
+                aria-live="polite"
+                aria-label="Live transcription and classification"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-white">
+                    Live transcript and classification
+                  </h3>
+                  <Badge
+                    tone={
+                      liveStatus?.status === 'error' || liveStatus?.status === 'unavailable'
+                        ? 'red'
+                        : liveStatus?.status === 'lagging'
+                          ? 'amber'
+                          : 'cyan'
+                    }
+                  >
+                    {describeLiveStatus(liveStatus?.status ?? 'starting')}
+                  </Badge>
+                </div>
+
+                <p className="mt-1 text-xs text-muted">
+                  Processed {Math.floor((liveStatus?.processedSeconds ?? 0) / 60)}m{' '}
+                  {Math.floor((liveStatus?.processedSeconds ?? 0) % 60)}s of local speaker audio.
+                </p>
+
+                {(liveStatus?.error || livePollError) && (
+                  <p className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+                    {liveStatus?.error ?? livePollError}
+                  </p>
+                )}
+                {liveStatus?.warning && (
+                  <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    {liveStatus.warning}
+                  </p>
+                )}
+
+                {liveStatus?.summary && (
+                  <div className="mt-4 rounded-xl border border-card-border bg-card/50 p-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-cyan">
+                      Rolling summary
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/85">
+                      {liveStatus.summary}
+                    </p>
+                  </div>
+                )}
+
+                {liveStatus?.announcements.length ? (
+                  <div className="mt-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+                      Announcements
+                    </p>
+                    <ul className="mt-2 space-y-2">
+                      {liveStatus.announcements.map((announcement, index) => (
+                        <li
+                          key={`${announcement.sourceSeconds}-${index}`}
+                          className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2"
+                        >
+                          <Badge tone="amber">{announcement.category}</Badge>
+                          <p className="mt-1.5 text-sm text-white/90">{announcement.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="mt-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                    Recent transcript
+                  </p>
+                  {liveStatus?.transcript.length ? (
+                    <ul className="mt-2 max-h-60 space-y-2 overflow-y-auto pr-1">
+                      {liveStatus.transcript.slice(-12).map((segment) => (
+                        <li
+                          key={segment.index}
+                          className="flex items-start gap-2 rounded-lg border border-card-border bg-card/40 px-3 py-2"
+                        >
+                          <Badge tone="violet">{segment.category}</Badge>
+                          <p className="text-left text-sm text-white/85">{segment.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-2 text-sm text-muted">
+                      Live results will appear after the local speech model finishes loading and
+                      the first audio window is transcribed.
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+
             <Button
               variant="danger"
               size="lg"
@@ -229,7 +393,7 @@ export default function JoinClass() {
       <ConfirmDialog
         open={confirmEnd}
         title="End this class session?"
-        description="The backend will transcribe the recording and generate the notes, questions and announcements. This cannot be undone."
+        description="The full recording will be processed into final notes, questions, and announcements. This cannot be undone."
         confirmLabel="End Class"
         destructive
         onConfirm={() => {

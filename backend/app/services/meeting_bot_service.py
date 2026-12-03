@@ -84,6 +84,16 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _format_browser_error(exc: Exception) -> str:
+    if isinstance(exc, NotImplementedError):
+        detail = "The current event loop cannot launch Playwright's subprocess."
+        if os.name == "nt":
+            detail += " On Windows, start the backend without --reload."
+    else:
+        detail = str(exc).strip() or repr(exc)
+    return f"Assistant browser error: {detail}"
+
+
 class MeetingBotService:
     """Tracks one background assistant bot per meeting link."""
 
@@ -254,7 +264,7 @@ class MeetingBotService:
             raise
         except Exception as exc:  # noqa: BLE001 - surface any failure to the UI
             logger.exception("Meeting bot failed.")
-            self._set(bot_id, STATUS_FAILED, f"Assistant browser error: {exc}")
+            self._set(bot_id, STATUS_FAILED, _format_browser_error(exc))
         finally:
             if context is not None:
                 try:

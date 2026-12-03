@@ -245,6 +245,7 @@ export interface StartSessionInput {
   subject: string
   meetingLink?: string
   file?: File | null
+  recordingConsent: boolean
 }
 
 export interface StartedSession {
@@ -252,6 +253,32 @@ export interface StartedSession {
   lectureId: string | null
   /** True when the backend is capturing the meeting's audio for this class. */
   recordingStarted: boolean
+}
+
+export interface LiveTranscriptSegment {
+  index: number
+  text: string
+  category: string
+  confidence: number
+  startSeconds: number
+  endSeconds: number
+}
+
+export interface LiveAnnouncement {
+  text: string
+  category: string
+  sourceSeconds: number | null
+}
+
+export interface LiveRecordingStatus {
+  active: boolean
+  status: string
+  processedSeconds: number
+  transcript: LiveTranscriptSegment[]
+  announcements: LiveAnnouncement[]
+  summary: string
+  error: string | null
+  warning: string | null
 }
 
 /**
@@ -283,7 +310,7 @@ export async function startSession(input: StartSessionInput): Promise<StartedSes
     // No file was supplied: the assistant records the meeting audio on this
     // machine and the lecture is built from it when the class ends.
     try {
-      await startMeetingRecording(course.id)
+      await startMeetingRecording(course.id, input.recordingConsent)
       recordingStarted = true
     } catch (err) {
       const detail = err instanceof ApiError ? err.message : 'Unknown error.'
@@ -544,11 +571,19 @@ export function stopMeetingBot(link: string): Promise<{ message: string }> {
  * plays the meeting through the machine's speakers, so the captured audio is
  * what the class actually sounded like.
  */
-export async function startMeetingRecording(courseId: string): Promise<void> {
+export async function startMeetingRecording(
+  courseId: string,
+  consentConfirmed: boolean
+): Promise<void> {
   await request<{ message: string }>(
-    `/meetings/recording/start?course_id=${encodeURIComponent(courseId)}`,
+    `/meetings/recording/start?course_id=${encodeURIComponent(courseId)}` +
+      `&recording_consent=${consentConfirmed}`,
     { method: 'POST' }
   )
+}
+
+export function getLiveRecordingStatus(): Promise<LiveRecordingStatus> {
+  return request<LiveRecordingStatus>('/meetings/recording/live')
 }
 
 /**

@@ -29,9 +29,11 @@ from __future__ import annotations
 import importlib.util
 import logging
 import tempfile
+import threading
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -39,6 +41,10 @@ from app.core.config import settings
 from app.ml.transcript_io import ParsedTranscript, RawSegment, load_transcript
 
 logger = logging.getLogger(__name__)
+
+_whisper_model: Any | None = None
+_whisper_model_lock = threading.Lock()
+_whisper_inference_lock = threading.Lock()
 
 AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".mp4", ".webm", ".ogg", ".flac", ".aac", ".wma", ".mkv"}
 TRANSCRIPT_EXTENSIONS = {".txt", ".vtt", ".srt"}
@@ -63,6 +69,59 @@ class TranscriptionResult:
 
 def faster_whisper_available() -> bool:
     return importlib.util.find_spec("faster_whisper") is not None
+
+
+def load_speech_model() -> None:
+    """Load and cache the local ASR model for batch or live transcription."""
+    global _whisper_model
+    if _whisper_model is not None:
+        return
+    if not faster_whisper_available():
+        raise SpeechToTextUnavailable(
+            "Live transcription requires faster-whisper. Install backend/requirements-ml.txt."
+        )
+
+    with _whisper_model_lock:
+        if _whisper_model is None:
+            from faster_whisper import WhisperModel
+
+            model_size = settings.whisper_model
+            logger.info("Loading faster-whisper model '%s' (first run downloads weights)…", model_size)
+            _whisper_model = WhisperModel(model_size, device="cpu", compute_type="int8")
+
+
+def transcribe_audio_samples(audio: np.ndarray) -> list[RawSegment]:
+    """Transcribe one mono, 16 kHz float32 chunk using the cached local model."""
+    if audio.size == 0:
+        return []
+    load_speech_model()
+    model = _whisper_model
+    if model is None:
+        raise SpeechToTextUnavailable("The local speech model did not initialize.")
+
+    samples = np.asarray(audio, dtype=np.float32)
+    if samples.ndim != 1:
+        raise ValueError("Live transcription expects mono audio samples.")
+    peak = float(np.max(np.abs(samples)))
+    rms = float(np.sqrt(np.mean(samples**2)))
+    if peak > 0 and rms < 0.18:
+        gain = min(0.18 / max(rms, 1e-8), 1.0 / peak)
+        samples = np.clip(samples * gain, -1.0, 1.0)
+
+    with _whisper_inference_lock:
+        raw_segments, _ = model.transcribe(
+            samples,
+            beam_size=3,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 300},
+            condition_on_previous_text=False,
+        )
+        segments = [
+            RawSegment(text=text, start=float(segment.start), end=float(segment.end))
+            for segment in raw_segments
+            if (text := (segment.text or "").strip())
+        ]
+    return segments
 
 
 def probe_duration_seconds(path: Path) -> float | None:
@@ -175,43 +234,43 @@ def _normalize_wav_audio(path: Path) -> Path:
 
 
 def _transcribe_with_faster_whisper(path: Path) -> TranscriptionResult:
-    from faster_whisper import WhisperModel  # imported lazily: heavy dependency
-
+    load_speech_model()
     model_size = settings.whisper_model
-    logger.info("Loading faster-whisper model '%s' (first run downloads weights)…", model_size)
-    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+    model = _whisper_model
+    if model is None:
+        raise SpeechToTextUnavailable("The local speech model did not initialize.")
 
     work_path = _normalize_wav_audio(path)
 
     logger.info("Transcribing %s", work_path.name)
-    raw_segments, info = model.transcribe(
-        str(work_path),
-        beam_size=5,
-        vad_filter=True,
-        vad_parameters={"min_silence_duration_ms": 300},
-    )
-
     segments: list[RawSegment] = []
-    for seg in raw_segments:
-        text = (seg.text or "").strip()
-        if not text:
-            continue
-        segments.append(RawSegment(text=text, start=float(seg.start), end=float(seg.end)))
-
-    if not segments:
-        logger.warning(
-            "VAD filtered out all segments for %s; retrying without VAD…", work_path.name
-        )
+    with _whisper_inference_lock:
         raw_segments, info = model.transcribe(
             str(work_path),
             beam_size=5,
-            vad_filter=False,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 300},
         )
         for seg in raw_segments:
             text = (seg.text or "").strip()
             if not text:
                 continue
             segments.append(RawSegment(text=text, start=float(seg.start), end=float(seg.end)))
+
+        if not segments:
+            logger.warning(
+                "VAD filtered out all segments for %s; retrying without VAD…", work_path.name
+            )
+            raw_segments, info = model.transcribe(
+                str(work_path),
+                beam_size=5,
+                vad_filter=False,
+            )
+            for seg in raw_segments:
+                text = (seg.text or "").strip()
+                if not text:
+                    continue
+                segments.append(RawSegment(text=text, start=float(seg.start), end=float(seg.end)))
 
     if work_path != path:
         try:

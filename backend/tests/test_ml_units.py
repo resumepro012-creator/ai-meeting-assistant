@@ -10,7 +10,10 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from app.ml import extractors
-from app.ml.classifier import RuleBasedClassifier
+from app.ml.classifier import (
+    RuleBasedClassifier,
+    TrainedNaiveBayesClassifier,
+)
 from app.ml.dates import find_date
 from app.ml.notes import ExtractiveSummarizer
 from app.ml.transcript_io import parse_plain_text, parse_vtt_or_srt
@@ -76,6 +79,37 @@ def test_baseline_classifier_separates_obvious_labels() -> None:
     assert all(p.method == RuleBasedClassifier.method for p in predictions)
 
 
+def test_trained_classifier_separates_the_five_project_labels() -> None:
+    classifier = TrainedNaiveBayesClassifier()
+    samples = [
+        "How does stride affect the result?",
+        "The lecture introduces convolution in this section.",
+        "Some students prefer max pooling, while others favor a different approach.",
+        "We have decided to use the smaller architecture for the final example.",
+        "Please review the kernel size before the next class.",
+    ]
+
+    predictions = classifier.classify(samples)
+
+    assert [prediction.label for prediction in predictions] == [
+        "QUESTION",
+        "INFORMATION",
+        "DISCUSSION",
+        "DECISION",
+        "ACTION_ITEM",
+    ]
+    assert all(prediction.method == classifier.method for prediction in predictions)
+
+
+def test_auto_backend_prefers_the_trained_classifier(monkeypatch) -> None:
+    from app.ml import classifier as classifier_module
+
+    monkeypatch.setattr(classifier_module.settings, "segment_classifier_backend", "auto")
+    monkeypatch.setattr(classifier_module, "_classifier_cache", None)
+
+    assert isinstance(classifier_module.get_classifier(), TrainedNaiveBayesClassifier)
+
+
 def test_classifier_confidence_is_low_for_ambiguous_short_text() -> None:
     """The baseline must not report high certainty on content-free input."""
     prediction = RuleBasedClassifier().classify(["Okay."])[0]
@@ -110,6 +144,29 @@ def test_announcement_categories_match_the_frontend_union() -> None:
     assert "Schedule Change" in categories
     assert "Assignment" in categories
     assert "General Announcement" in categories
+
+
+def test_quiz_announcement_is_preserved_in_the_summary() -> None:
+    text = "There will be a short quiz on convolution at the start of next class."
+    prediction = TrainedNaiveBayesClassifier().classify([text])[0]
+    segments = [PipelineSegment(index=0, text=text, category=prediction.label)]
+    announcements = extractors.extract_announcements(segments, REFERENCE)
+
+    assert prediction.label == "INFORMATION"
+    assert len(announcements) == 1
+    assert announcements[0].category == "Quiz"
+
+    note = ExtractiveSummarizer().generate(
+        segments,
+        questions=[],
+        announcements=[announcements[0].text],
+    )
+
+    assert text in note.summary
+    announcement_section = next(
+        section for section in note.sections if section["heading"] == "Announcements"
+    )
+    assert announcement_section["points"] == [text]
 
 
 def test_deadline_is_only_resolved_when_the_transcript_states_it() -> None:

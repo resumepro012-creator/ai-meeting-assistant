@@ -186,6 +186,32 @@ class BotStatusOut(CamelModel):
     updated_at: datetime | None = None
 
 
+class LiveTranscriptSegmentOut(CamelModel):
+    index: int
+    text: str
+    category: str
+    confidence: float
+    start_seconds: float
+    end_seconds: float
+
+
+class LiveAnnouncementOut(CamelModel):
+    text: str
+    category: str
+    source_seconds: float | None = None
+
+
+class LiveRecordingStatusOut(CamelModel):
+    active: bool
+    status: str
+    processed_seconds: float
+    transcript: list[LiveTranscriptSegmentOut] = Field(default_factory=list)
+    announcements: list[LiveAnnouncementOut] = Field(default_factory=list)
+    summary: str = ""
+    error: str | None = None
+    warning: str | None = None
+
+
 # --------------------------------------------------------------------------- #
 # Courses / classes
 # --------------------------------------------------------------------------- #

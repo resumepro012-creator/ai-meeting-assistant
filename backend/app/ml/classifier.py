@@ -1,33 +1,32 @@
-"""Transcript-segment classification — the deep-learning component of the project.
+"""Transcript-segment classification for lecture transcripts.
 
 Target labels (agreed with the project brief):
 
     QUESTION | INFORMATION | DISCUSSION | DECISION | ACTION_ITEM
 
-Two interchangeable implementations sit behind one interface:
+The active implementation is selected through one interface:
 
+* ``TrainedNaiveBayesClassifier`` — supervised word/bigram model trained from
+  the checked-in labeled lecture-sentence dataset; it has no external runtime
+  dependencies.
 * ``TransformerSegmentClassifier`` — zero-shot classification with a pretrained
-  NLI transformer (default ``typeform/distilbert-base-uncased-mnli``, ~268 MB,
-  runs on CPU). No fine-tuning is required to get started; this is the intended
-  "real model" path and is what Phase 6 evaluation runs against.
-* ``RuleBasedClassifier`` — a deterministic keyword/pattern baseline. It exists
-  so the end-to-end pipeline, progress reporting and storage can be tested
-  without a model download, and so the report can quote a real baseline number.
+  NLI transformer (default ``typeform/distilbert-base-uncased-mnli``).
+* ``RuleBasedClassifier`` — deterministic keyword/pattern fallback.
 
-The active implementation is selected by ``SEGMENT_CLASSIFIER_BACKEND``
-(auto | real | baseline) and is always recorded on every prediction, so a result
-produced by the baseline can never be mistaken for a model output.
-
-Nothing here invents labels: if neither implementation can run, the pipeline
-fails with an explicit error instead of writing fabricated results.
+``auto`` prefers the trained model, then the optional transformer, then the
+baseline. Each prediction records its method and one of the fixed labels above.
 """
 
 from __future__ import annotations
 
 import importlib.util
+import json
 import logging
+import math
 import re
+from collections import Counter
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Protocol
 
 from app.core.config import settings
@@ -46,6 +45,9 @@ ZERO_SHOT_LABEL_NAMES: dict[str, str] = {
 }
 
 DEFAULT_ZERO_SHOT_MODEL = "typeform/distilbert-base-uncased-mnli"
+TRAINED_MODEL_PATH = Path(__file__).with_name("data") / "segment_classifier.json"
+TRAINED_MODEL_METHOD = "trained-naive-bayes-v1"
+_TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 
 
 @dataclass
@@ -165,7 +167,133 @@ class RuleBasedClassifier:
 
 
 # --------------------------------------------------------------------------- #
-# Real model: zero-shot NLI transformer
+# Supervised model: multinomial Naive Bayes
+# --------------------------------------------------------------------------- #
+def _features(text: str) -> Counter[str]:
+    tokens = _TOKEN.findall(text.casefold())
+    features = Counter(tokens)
+    features.update(
+        f"__bigram__{left}_{right}" for left, right in zip(tokens, tokens[1:])
+    )
+    if tokens:
+        features[f"__start__{tokens[0]}"] += 1
+        features[f"__end__{tokens[-1]}"] += 1
+    return features
+
+
+def train_naive_bayes(
+    texts: list[str], labels: list[str], alpha: float = 0.5
+) -> dict:
+    """Train a compact multinomial Naive Bayes model using word and bigram features."""
+    if len(texts) != len(labels) or not texts:
+        raise ValueError("Training texts and labels must be non-empty and have equal length.")
+    if alpha <= 0:
+        raise ValueError("Smoothing alpha must be greater than zero.")
+
+    documents = Counter({label: 0 for label in LABELS})
+    feature_counts = {label: Counter() for label in LABELS}
+    for text, label in zip(texts, labels, strict=True):
+        if label not in LABELS:
+            raise ValueError(f"Unknown classifier label: {label}")
+        documents[label] += 1
+        feature_counts[label].update(_features(text))
+
+    missing = [label for label, count in documents.items() if not count]
+    if missing:
+        raise ValueError(f"Training data is missing examples for: {', '.join(missing)}")
+
+    return {
+        "format_version": 1,
+        "method": TRAINED_MODEL_METHOD,
+        "labels": list(LABELS),
+        "alpha": alpha,
+        "documents": dict(documents),
+        "feature_counts": {
+            label: dict(counts) for label, counts in feature_counts.items()
+        },
+        "feature_totals": {
+            label: sum(counts.values()) for label, counts in feature_counts.items()
+        },
+        "vocabulary": sorted(
+            {feature for counts in feature_counts.values() for feature in counts}
+        ),
+    }
+
+
+class TrainedNaiveBayesClassifier:
+    """Loads the locally trained, dependency-free segment classifier."""
+
+    method = TRAINED_MODEL_METHOD
+
+    def __init__(self, model_path: Path = TRAINED_MODEL_PATH) -> None:
+        with model_path.open(encoding="utf-8") as handle:
+            self._set_model(json.load(handle))
+
+    @classmethod
+    def from_model(cls, model: dict) -> TrainedNaiveBayesClassifier:
+        classifier = cls.__new__(cls)
+        classifier._set_model(model)
+        return classifier
+
+    def _set_model(self, model: dict) -> None:
+        if (
+            model.get("format_version") != 1
+            or model.get("labels") != list(LABELS)
+            or not isinstance(model.get("vocabulary"), list)
+        ):
+            raise ValueError("The trained classifier file has an unsupported format.")
+
+        self._alpha = float(model["alpha"])
+        self._documents = model["documents"]
+        self._feature_counts = {
+            label: model["feature_counts"][label] for label in LABELS
+        }
+        self._feature_totals = model["feature_totals"]
+        self._vocabulary_size = len(model["vocabulary"])
+        if self._alpha <= 0 or self._vocabulary_size == 0:
+            raise ValueError("The trained classifier file contains invalid model values.")
+
+    def classify(self, texts: list[str]) -> list[Prediction]:
+        predictions: list[Prediction] = []
+        total_documents = sum(self._documents.values())
+        vocabulary_size = self._vocabulary_size
+
+        for text in texts:
+            features = _features(text)
+            log_scores: dict[str, float] = {}
+            for label in LABELS:
+                document_count = self._documents[label]
+                score = math.log(document_count / total_documents)
+                denominator = self._feature_totals[label] + self._alpha * vocabulary_size
+                for feature, count in features.items():
+                    probability = (
+                        self._feature_counts[label].get(feature, 0) + self._alpha
+                    ) / denominator
+                    score += count * math.log(probability)
+                log_scores[label] = score
+
+            highest = max(log_scores.values())
+            exponentials = {
+                label: math.exp(score - highest) for label, score in log_scores.items()
+            }
+            total = sum(exponentials.values())
+            scores = {
+                label: round(exponentials[label] / total, 4) for label in LABELS
+            }
+            best_label = max(scores, key=lambda label: scores[label])
+            predictions.append(
+                Prediction(
+                    label=best_label,
+                    confidence=scores[best_label],
+                    scores=scores,
+                    method=self.method,
+                )
+            )
+        return predictions
+
+
+# --------------------------------------------------------------------------- #
+# Optional model: zero-shot NLI transformer
 # --------------------------------------------------------------------------- #
 def transformers_available() -> bool:
     return importlib.util.find_spec("transformers") is not None and (
@@ -241,6 +369,22 @@ def get_classifier() -> SegmentClassifier:
     if backend == "baseline":
         _classifier_cache = RuleBasedClassifier()
         return _classifier_cache
+
+    if backend in {"auto", "trained"} and TRAINED_MODEL_PATH.is_file():
+        try:
+            _classifier_cache = TrainedNaiveBayesClassifier()
+            return _classifier_cache
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            if backend == "trained":
+                raise ClassifierUnavailable(
+                    f"Could not load the trained classifier: {exc}"
+                ) from exc
+            logger.warning("Trained classifier unavailable (%s); trying other backends.", exc)
+    elif backend == "trained":
+        raise ClassifierUnavailable(
+            f"Trained model not found at {TRAINED_MODEL_PATH}. "
+            "Run scripts\\train_classifier.py --generate-data from backend/."
+        )
 
     if transformers_available():
         try:

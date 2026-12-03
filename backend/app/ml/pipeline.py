@@ -281,7 +281,11 @@ def run_pipeline(db: Session, lecture_id: str) -> None:
         # ---------------------------------------------------------------- 6/6
         set_stage("generating", "Generating the summary and structured notes…")
         summarizer = get_summarizer()
-        note = summarizer.generate(segments, [q.text for q in questions])
+        note = summarizer.generate(
+            segments,
+            [q.text for q in questions],
+            [announcement.text for announcement in announcements],
+        )
         lecture.summarizer_method = getattr(summarizer, "method", None)
 
         db.add(

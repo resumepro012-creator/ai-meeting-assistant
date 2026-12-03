@@ -110,9 +110,10 @@ class Settings(BaseSettings):
     smtp_timeout_seconds: int = 15
 
     # --- ML pipeline ---
-    # auto     -> use the real model when its library is installed, else baseline
-    # real     -> require the real model, error out if unavailable
-    # baseline -> always use the deterministic baseline implementation
+    # auto     -> trained local model, optional transformer, then baseline
+    # trained  -> require the checked-in supervised classifier artifact
+    # real     -> require the optional zero-shot transformer
+    # baseline -> always use the deterministic pattern classifier
     stt_backend: str = "auto"
     whisper_model: str = "base"
     segment_classifier_backend: str = "auto"

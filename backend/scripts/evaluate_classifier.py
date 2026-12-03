@@ -1,8 +1,8 @@
 """Honest evaluation harness for the transcript-segment classifier.
 
 This is the ONLY place in the project that reports a classification score. It
-measures whichever implementation is actually active (the deterministic baseline
-or the zero-shot Transformer) on the hand-labelled dev segments in
+measures whichever implementation is actually active (the trained classifier,
+deterministic baseline or zero-shot Transformer) on the hand-labelled dev segments in
 ``tests/data/labelled_segments.jsonl`` and prints a real confusion matrix.
 
 READ THIS BEFORE QUOTING THE NUMBERS IN A REPORT
@@ -127,8 +127,7 @@ def _print_report(method: str, labels: tuple[str, ...], result: dict) -> None:
         print(f"  {actual:<14}{cells}")
     print()
     print("CAVEAT: small hand-authored dev set, not a benchmark. Report this number")
-    print("with the method string above so a baseline score is never read as a")
-    print("trained-model score.")
+    print("with the method string above; it does not establish generalization.")
 
 
 def main() -> int:
@@ -136,7 +135,7 @@ def main() -> int:
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="Path to a JSONL dev set.")
     parser.add_argument(
         "--backend",
-        choices=["auto", "real", "baseline"],
+        choices=["auto", "trained", "real", "baseline"],
         default=None,
         help="Override SEGMENT_CLASSIFIER_BACKEND for this run only.",
     )

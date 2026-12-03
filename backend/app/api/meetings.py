@@ -24,6 +24,7 @@ from app.schemas import (
     BotJoinOut,
     BotStatusOut,
     LectureCreatedOut,
+    LiveRecordingStatusOut,
     MeetingPolicyOut,
     MessageResponse,
 )
@@ -118,17 +119,31 @@ def meeting_policy(
 @router.post("/recording/start", response_model=MessageResponse)
 def start_meeting_recording(
     course_id: str,
+    recording_consent: bool = Query(
+        default=False,
+        description="The user confirms they are authorized to record and have informed participants.",
+    ),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MessageResponse:
-    """Start system-audio recording for an owned course."""
+    """Start consent-confirmed system-audio recording for an owned course."""
 
     try:
         course_service.get_course(db, user.id, course_id)
 
+        if not recording_consent:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=(
+                    "Confirm that you are authorized to record and transcribe this meeting "
+                    "and have informed its participants."
+                ),
+            )
+
         result = audio_capture_service.start_recording(
             user_id=user.id,
             course_id=course_id,
+            consent_confirmed=recording_consent,
         )
 
         return MessageResponse(message=result["message"])
@@ -144,6 +159,16 @@ def start_meeting_recording(
             status_code=status.HTTP_409_CONFLICT,
             detail=str(exc),
         ) from exc
+
+
+@router.get("/recording/live", response_model=LiveRecordingStatusOut)
+def live_meeting_recording_status(
+    user: User = Depends(get_current_user),
+) -> LiveRecordingStatusOut:
+    """Return live transcription and classification for the user's active recording."""
+    return LiveRecordingStatusOut(
+        **audio_capture_service.get_live_status(user_id=user.id)
+    )
 
 
 @router.post(

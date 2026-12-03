@@ -8,7 +8,13 @@ import * as classService from '@/services/classService'
 import type { MeetingPolicy, BotStatus } from '@/services/classService'
 
 interface JoinClassFormProps {
-  onJoin: (data: { title: string; subject: string; meetingLink: string; file: File | null }) => void
+  onJoin: (data: {
+    title: string
+    subject: string
+    meetingLink: string
+    file: File | null
+    recordingConsent: boolean
+  }) => void
   /**
    * Called once the assistant has actually been admitted to the meeting. The
    * page creates the class and starts recording the meeting audio, then shows
@@ -18,6 +24,7 @@ interface JoinClassFormProps {
     title: string
     subject: string
     meetingLink: string
+    recordingConsent: boolean
   }) => Promise<string | null>
   isSubmitting: boolean
 }
@@ -51,6 +58,7 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
   const [subject, setSubject] = useState('')
   const [meetingLink, setMeetingLink] = useState('')
   const [file, setFile] = useState<File | null>(null)
+  const [recordingConsent, setRecordingConsent] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [policy, setPolicy] = useState<MeetingPolicy | null>(null)
   const [botStatus, setBotStatus] = useState<BotStatus | null>(null)
@@ -61,7 +69,7 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
   // Guards against starting the same bot session twice while polling.
   const botStartTriggeredRef = useRef(false)
   // Latest form values, so the 3s polling callback never uses stale input.
-  const formValuesRef = useRef({ title, subject, meetingLink })
+  const formValuesRef = useRef({ title, subject, meetingLink, recordingConsent })
 
   // The assistant bot counts as a capture method: once it has been started the
   // student can begin the class without uploading a file, and the backend will
@@ -79,8 +87,8 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
   }, [])
 
   useEffect(() => {
-    formValuesRef.current = { title, subject, meetingLink }
-  }, [title, subject, meetingLink])
+    formValuesRef.current = { title, subject, meetingLink, recordingConsent }
+  }, [title, subject, meetingLink, recordingConsent])
 
   const stopBotPolling = () => {
     if (botPollRef.current !== null) {
@@ -111,6 +119,7 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
             title: values.title.trim(),
             subject: values.subject.trim(),
             meetingLink: link,
+            recordingConsent: values.recordingConsent,
           })
           if (error) {
             setBotError(error)
@@ -129,6 +138,10 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
   }
 
   const handleJoinBot = async () => {
+    if (!recordingConsent) {
+      setBotError('Confirm that you are authorized to record and have informed all participants.')
+      return
+    }
     const link = meetingLink.trim()
     if (!link) {
       setBotError('Paste the meeting link first.')
@@ -193,6 +206,9 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
       next.session =
         'Upload a recording or join with the assistant bot.'
     }
+    if (!file && !recordingConsent) {
+      next.consent = 'Consent confirmation is required before recording and live transcription.'
+    }
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -220,6 +236,7 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
       subject,
       meetingLink,
       file,
+      recordingConsent,
     })
   }
 
@@ -286,8 +303,8 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
                 <p className="text-sm font-medium text-white">Join with Assistant Bot</p>
                 <p className="mt-0.5 text-xs text-muted">
                   The assistant opens the meeting in its own browser window and requests
-                  admission. Once the host admits it, the class starts and the meeting audio
-                  is recorded automatically — end the session to get the notes and summary.
+                  admission. Once admitted, the class audio is recorded and transcribed live
+                  on this computer — end the session to get the final notes and summary.
                 </p>
               </div>
             </div>
@@ -297,12 +314,26 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
               size="sm"
               onClick={handleJoinBot}
               isLoading={botBusy}
-              disabled={!meetingLink.trim()}
+              disabled={!meetingLink.trim() || !recordingConsent}
               className="shrink-0"
             >
               Join
             </Button>
           </div>
+
+          <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-lg border border-card-border bg-card/60 px-3 py-2.5 text-xs text-muted">
+            <input
+              type="checkbox"
+              checked={recordingConsent}
+              onChange={(e) => setRecordingConsent(e.target.checked)}
+              className="mt-0.5 accent-primary"
+            />
+            <span>
+              I am authorized to record and transcribe this class, and have informed its
+              participants. This captures all Windows speaker output, not only meeting audio.
+            </span>
+          </label>
+          {errors.consent && <p className="mt-1 text-xs text-red-400">{errors.consent}</p>}
 
           {botStatus && (
             <div className="mt-2.5 flex items-start justify-between gap-3 rounded-lg border border-card-border bg-card/60 px-3 py-2">
@@ -379,8 +410,8 @@ export function JoinClassForm({ onJoin, onStartBotSession, isSubmitting }: JoinC
         <div className="flex items-start gap-2 rounded-xl border border-cyan/25 bg-cyan/10 px-3.5 py-2.5 text-xs text-cyan">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <p>
-            The assistant bot captures the meeting audio automatically. Use "Upload File" for
-            a previously recorded lecture or transcript.
+            Live transcription uses local processing of your computer's speaker output. Use
+            "Upload File" for an authorized recording or transcript instead.
           </p>
         </div>
 

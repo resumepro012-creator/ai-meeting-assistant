@@ -1,0 +1,1000 @@
+{"text": "How does convolution affect the result?", "label": "QUESTION"}
+{"text": "How does max pooling affect the result?", "label": "QUESTION"}
+{"text": "How does kernel size affect the result?", "label": "QUESTION"}
+{"text": "How does stride affect the result?", "label": "QUESTION"}
+{"text": "How does padding affect the result?", "label": "QUESTION"}
+{"text": "How does feature map affect the result?", "label": "QUESTION"}
+{"text": "How does batch size affect the result?", "label": "QUESTION"}
+{"text": "How does learning rate affect the result?", "label": "QUESTION"}
+{"text": "How does gradient descent affect the result?", "label": "QUESTION"}
+{"text": "How does validation split affect the result?", "label": "QUESTION"}
+{"text": "How does attention mask affect the result?", "label": "QUESTION"}
+{"text": "How does token embedding affect the result?", "label": "QUESTION"}
+{"text": "How does loss function affect the result?", "label": "QUESTION"}
+{"text": "How does training epoch affect the result?", "label": "QUESTION"}
+{"text": "How does model checkpoint affect the result?", "label": "QUESTION"}
+{"text": "How does dropout affect the result?", "label": "QUESTION"}
+{"text": "How does batch normalization affect the result?", "label": "QUESTION"}
+{"text": "How does hidden state affect the result?", "label": "QUESTION"}
+{"text": "How does skip connections affect the result?", "label": "QUESTION"}
+{"text": "How does fully connected layer affect the result?", "label": "QUESTION"}
+{"text": "Why is convolution important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is max pooling important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is kernel size important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is stride important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is padding important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is feature map important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is batch size important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is learning rate important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is gradient descent important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is validation split important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is attention mask important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is token embedding important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is loss function important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is training epoch important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is model checkpoint important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is dropout important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is batch normalization important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is hidden state important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is skip connections important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Why is fully connected layer important in this part of the lecture?", "label": "QUESTION"}
+{"text": "Which step uses convolution during training?", "label": "QUESTION"}
+{"text": "Which step uses max pooling during training?", "label": "QUESTION"}
+{"text": "Which step uses kernel size during training?", "label": "QUESTION"}
+{"text": "Which step uses stride during training?", "label": "QUESTION"}
+{"text": "Which step uses padding during training?", "label": "QUESTION"}
+{"text": "Which step uses feature map during training?", "label": "QUESTION"}
+{"text": "Which step uses batch size during training?", "label": "QUESTION"}
+{"text": "Which step uses learning rate during training?", "label": "QUESTION"}
+{"text": "Which step uses gradient descent during training?", "label": "QUESTION"}
+{"text": "Which step uses validation split during training?", "label": "QUESTION"}
+{"text": "Which step uses attention mask during training?", "label": "QUESTION"}
+{"text": "Which step uses token embedding during training?", "label": "QUESTION"}
+{"text": "Which step uses loss function during training?", "label": "QUESTION"}
+{"text": "Which step uses training epoch during training?", "label": "QUESTION"}
+{"text": "Which step uses model checkpoint during training?", "label": "QUESTION"}
+{"text": "Which step uses dropout during training?", "label": "QUESTION"}
+{"text": "Which step uses batch normalization during training?", "label": "QUESTION"}
+{"text": "Which step uses hidden state during training?", "label": "QUESTION"}
+{"text": "Which step uses skip connections during training?", "label": "QUESTION"}
+{"text": "Which step uses fully connected layer during training?", "label": "QUESTION"}
+{"text": "What changes when we adjust convolution?", "label": "QUESTION"}
+{"text": "What changes when we adjust max pooling?", "label": "QUESTION"}
+{"text": "What changes when we adjust kernel size?", "label": "QUESTION"}
+{"text": "What changes when we adjust stride?", "label": "QUESTION"}
+{"text": "What changes when we adjust padding?", "label": "QUESTION"}
+{"text": "What changes when we adjust feature map?", "label": "QUESTION"}
+{"text": "What changes when we adjust batch size?", "label": "QUESTION"}
+{"text": "What changes when we adjust learning rate?", "label": "QUESTION"}
+{"text": "What changes when we adjust gradient descent?", "label": "QUESTION"}
+{"text": "What changes when we adjust validation split?", "label": "QUESTION"}
+{"text": "What changes when we adjust attention mask?", "label": "QUESTION"}
+{"text": "What changes when we adjust token embedding?", "label": "QUESTION"}
+{"text": "What changes when we adjust loss function?", "label": "QUESTION"}
+{"text": "What changes when we adjust training epoch?", "label": "QUESTION"}
+{"text": "What changes when we adjust model checkpoint?", "label": "QUESTION"}
+{"text": "What changes when we adjust dropout?", "label": "QUESTION"}
+{"text": "What changes when we adjust batch normalization?", "label": "QUESTION"}
+{"text": "What changes when we adjust hidden state?", "label": "QUESTION"}
+{"text": "What changes when we adjust skip connections?", "label": "QUESTION"}
+{"text": "What changes when we adjust fully connected layer?", "label": "QUESTION"}
+{"text": "When should the class apply convolution?", "label": "QUESTION"}
+{"text": "When should the class apply max pooling?", "label": "QUESTION"}
+{"text": "When should the class apply kernel size?", "label": "QUESTION"}
+{"text": "When should the class apply stride?", "label": "QUESTION"}
+{"text": "When should the class apply padding?", "label": "QUESTION"}
+{"text": "When should the class apply feature map?", "label": "QUESTION"}
+{"text": "When should the class apply batch size?", "label": "QUESTION"}
+{"text": "When should the class apply learning rate?", "label": "QUESTION"}
+{"text": "When should the class apply gradient descent?", "label": "QUESTION"}
+{"text": "When should the class apply validation split?", "label": "QUESTION"}
+{"text": "When should the class apply attention mask?", "label": "QUESTION"}
+{"text": "When should the class apply token embedding?", "label": "QUESTION"}
+{"text": "When should the class apply loss function?", "label": "QUESTION"}
+{"text": "When should the class apply training epoch?", "label": "QUESTION"}
+{"text": "When should the class apply model checkpoint?", "label": "QUESTION"}
+{"text": "When should the class apply dropout?", "label": "QUESTION"}
+{"text": "When should the class apply batch normalization?", "label": "QUESTION"}
+{"text": "When should the class apply hidden state?", "label": "QUESTION"}
+{"text": "When should the class apply skip connections?", "label": "QUESTION"}
+{"text": "When should the class apply fully connected layer?", "label": "QUESTION"}
+{"text": "Can you explain the role of convolution?", "label": "QUESTION"}
+{"text": "Can you explain the role of max pooling?", "label": "QUESTION"}
+{"text": "Can you explain the role of kernel size?", "label": "QUESTION"}
+{"text": "Can you explain the role of stride?", "label": "QUESTION"}
+{"text": "Can you explain the role of padding?", "label": "QUESTION"}
+{"text": "Can you explain the role of feature map?", "label": "QUESTION"}
+{"text": "Can you explain the role of batch size?", "label": "QUESTION"}
+{"text": "Can you explain the role of learning rate?", "label": "QUESTION"}
+{"text": "Can you explain the role of gradient descent?", "label": "QUESTION"}
+{"text": "Can you explain the role of validation split?", "label": "QUESTION"}
+{"text": "Can you explain the role of attention mask?", "label": "QUESTION"}
+{"text": "Can you explain the role of token embedding?", "label": "QUESTION"}
+{"text": "Can you explain the role of loss function?", "label": "QUESTION"}
+{"text": "Can you explain the role of training epoch?", "label": "QUESTION"}
+{"text": "Can you explain the role of model checkpoint?", "label": "QUESTION"}
+{"text": "Can you explain the role of dropout?", "label": "QUESTION"}
+{"text": "Can you explain the role of batch normalization?", "label": "QUESTION"}
+{"text": "Can you explain the role of hidden state?", "label": "QUESTION"}
+{"text": "Can you explain the role of skip connections?", "label": "QUESTION"}
+{"text": "Can you explain the role of fully connected layer?", "label": "QUESTION"}
+{"text": "Does convolution change the result for this input?", "label": "QUESTION"}
+{"text": "Does max pooling change the result for this input?", "label": "QUESTION"}
+{"text": "Does kernel size change the result for this input?", "label": "QUESTION"}
+{"text": "Does stride change the result for this input?", "label": "QUESTION"}
+{"text": "Does padding change the result for this input?", "label": "QUESTION"}
+{"text": "Does feature map change the result for this input?", "label": "QUESTION"}
+{"text": "Does batch size change the result for this input?", "label": "QUESTION"}
+{"text": "Does learning rate change the result for this input?", "label": "QUESTION"}
+{"text": "Does gradient descent change the result for this input?", "label": "QUESTION"}
+{"text": "Does validation split change the result for this input?", "label": "QUESTION"}
+{"text": "Does attention mask change the result for this input?", "label": "QUESTION"}
+{"text": "Does token embedding change the result for this input?", "label": "QUESTION"}
+{"text": "Does loss function change the result for this input?", "label": "QUESTION"}
+{"text": "Does training epoch change the result for this input?", "label": "QUESTION"}
+{"text": "Does model checkpoint change the result for this input?", "label": "QUESTION"}
+{"text": "Does dropout change the result for this input?", "label": "QUESTION"}
+{"text": "Does batch normalization change the result for this input?", "label": "QUESTION"}
+{"text": "Does hidden state change the result for this input?", "label": "QUESTION"}
+{"text": "Does skip connections change the result for this input?", "label": "QUESTION"}
+{"text": "Does fully connected layer change the result for this input?", "label": "QUESTION"}
+{"text": "Are there any questions about convolution before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about max pooling before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about kernel size before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about stride before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about padding before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about feature map before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about batch size before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about learning rate before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about gradient descent before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about validation split before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about attention mask before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about token embedding before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about loss function before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about training epoch before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about model checkpoint before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about dropout before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about batch normalization before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about hidden state before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about skip connections before we move on?", "label": "QUESTION"}
+{"text": "Are there any questions about fully connected layer before we move on?", "label": "QUESTION"}
+{"text": "Is it possible to use convolution with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use max pooling with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use kernel size with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use stride with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use padding with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use feature map with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use batch size with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use learning rate with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use gradient descent with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use validation split with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use attention mask with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use token embedding with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use loss function with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use training epoch with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use model checkpoint with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use dropout with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use batch normalization with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use hidden state with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use skip connections with a different input?", "label": "QUESTION"}
+{"text": "Is it possible to use fully connected layer with a different input?", "label": "QUESTION"}
+{"text": "Will the exam include convolution?", "label": "QUESTION"}
+{"text": "Will the exam include max pooling?", "label": "QUESTION"}
+{"text": "Will the exam include kernel size?", "label": "QUESTION"}
+{"text": "Will the exam include stride?", "label": "QUESTION"}
+{"text": "Will the exam include padding?", "label": "QUESTION"}
+{"text": "Will the exam include feature map?", "label": "QUESTION"}
+{"text": "Will the exam include batch size?", "label": "QUESTION"}
+{"text": "Will the exam include learning rate?", "label": "QUESTION"}
+{"text": "Will the exam include gradient descent?", "label": "QUESTION"}
+{"text": "Will the exam include validation split?", "label": "QUESTION"}
+{"text": "Will the exam include attention mask?", "label": "QUESTION"}
+{"text": "Will the exam include token embedding?", "label": "QUESTION"}
+{"text": "Will the exam include loss function?", "label": "QUESTION"}
+{"text": "Will the exam include training epoch?", "label": "QUESTION"}
+{"text": "Will the exam include model checkpoint?", "label": "QUESTION"}
+{"text": "Will the exam include dropout?", "label": "QUESTION"}
+{"text": "Will the exam include batch normalization?", "label": "QUESTION"}
+{"text": "Will the exam include hidden state?", "label": "QUESTION"}
+{"text": "Will the exam include skip connections?", "label": "QUESTION"}
+{"text": "Will the exam include fully connected layer?", "label": "QUESTION"}
+{"text": "The lecture introduces convolution in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces max pooling in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces kernel size in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces stride in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces padding in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces feature map in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces batch size in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces learning rate in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces gradient descent in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces validation split in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces attention mask in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces token embedding in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces loss function in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces training epoch in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces model checkpoint in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces dropout in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces batch normalization in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces hidden state in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces skip connections in this section.", "label": "INFORMATION"}
+{"text": "The lecture introduces fully connected layer in this section.", "label": "INFORMATION"}
+{"text": "The instructor explains convolution before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains max pooling before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains kernel size before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains stride before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains padding before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains feature map before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains batch size before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains learning rate before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains gradient descent before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains validation split before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains attention mask before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains token embedding before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains loss function before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains training epoch before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains model checkpoint before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains dropout before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains batch normalization before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains hidden state before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains skip connections before moving to the next concept.", "label": "INFORMATION"}
+{"text": "The instructor explains fully connected layer before moving to the next concept.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of convolution in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of max pooling in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of kernel size in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of stride in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of padding in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of feature map in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of batch size in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of learning rate in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of gradient descent in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of validation split in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of attention mask in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of token embedding in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of loss function in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of training epoch in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of model checkpoint in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of dropout in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of batch normalization in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of hidden state in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of skip connections in the overall workflow.", "label": "INFORMATION"}
+{"text": "This diagram shows the role of fully connected layer in the overall workflow.", "label": "INFORMATION"}
+{"text": "The example on the board uses convolution to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses max pooling to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses kernel size to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses stride to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses padding to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses feature map to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses batch size to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses learning rate to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses gradient descent to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses validation split to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses attention mask to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses token embedding to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses loss function to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses training epoch to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses model checkpoint to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses dropout to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses batch normalization to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses hidden state to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses skip connections to explain the calculation.", "label": "INFORMATION"}
+{"text": "The example on the board uses fully connected layer to explain the calculation.", "label": "INFORMATION"}
+{"text": "The term convolution is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term max pooling is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term kernel size is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term stride is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term padding is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term feature map is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term batch size is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term learning rate is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term gradient descent is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term validation split is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term attention mask is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term token embedding is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term loss function is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term training epoch is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term model checkpoint is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term dropout is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term batch normalization is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term hidden state is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term skip connections is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "The term fully connected layer is defined as a part of this method.", "label": "INFORMATION"}
+{"text": "We can see convolution in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see max pooling in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see kernel size in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see stride in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see padding in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see feature map in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see batch size in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see learning rate in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see gradient descent in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see validation split in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see attention mask in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see token embedding in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see loss function in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see training epoch in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see model checkpoint in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see dropout in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see batch normalization in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see hidden state in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see skip connections in the results table for this example.", "label": "INFORMATION"}
+{"text": "We can see fully connected layer in the results table for this example.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of convolution in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of max pooling in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of kernel size in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of stride in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of padding in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of feature map in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of batch size in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of learning rate in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of gradient descent in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of validation split in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of attention mask in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of token embedding in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of loss function in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of training epoch in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of model checkpoint in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of dropout in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of batch normalization in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of hidden state in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of skip connections in context.", "label": "INFORMATION"}
+{"text": "This section explains the meaning of fully connected layer in context.", "label": "INFORMATION"}
+{"text": "For example, convolution controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, max pooling controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, kernel size controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, stride controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, padding controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, feature map controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, batch size controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, learning rate controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, gradient descent controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, validation split controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, attention mask controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, token embedding controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, loss function controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, training epoch controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, model checkpoint controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, dropout controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, batch normalization controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, hidden state controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, skip connections controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "For example, fully connected layer controls how the next value is calculated.", "label": "INFORMATION"}
+{"text": "One view is that convolution matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that max pooling matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that kernel size matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that stride matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that padding matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that feature map matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that batch size matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that learning rate matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that gradient descent matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that validation split matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that attention mask matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that token embedding matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that loss function matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that training epoch matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that model checkpoint matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that dropout matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that batch normalization matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that hidden state matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that skip connections matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "One view is that fully connected layer matters more than the other factors.", "label": "DISCUSSION"}
+{"text": "Some students prefer convolution, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer max pooling, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer kernel size, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer stride, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer padding, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer feature map, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer batch size, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer learning rate, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer gradient descent, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer validation split, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer attention mask, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer token embedding, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer loss function, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer training epoch, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer model checkpoint, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer dropout, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer batch normalization, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer hidden state, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer skip connections, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "Some students prefer fully connected layer, while others favor a different approach.", "label": "DISCUSSION"}
+{"text": "From one perspective, convolution simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, max pooling simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, kernel size simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, stride simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, padding simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, feature map simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, batch size simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, learning rate simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, gradient descent simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, validation split simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, attention mask simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, token embedding simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, loss function simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, training epoch simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, model checkpoint simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, dropout simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, batch normalization simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, hidden state simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, skip connections simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "From one perspective, fully connected layer simplifies the example but hides detail.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether convolution is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether max pooling is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether kernel size is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether stride is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether padding is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether feature map is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether batch size is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether learning rate is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether gradient descent is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether validation split is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether attention mask is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether token embedding is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether loss function is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether training epoch is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether model checkpoint is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether dropout is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether batch normalization is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether hidden state is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether skip connections is useful for this case.", "label": "DISCUSSION"}
+{"text": "Opinions differ on whether fully connected layer is useful for this case.", "label": "DISCUSSION"}
+{"text": "Some people argue that convolution is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that max pooling is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that kernel size is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that stride is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that padding is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that feature map is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that batch size is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that learning rate is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that gradient descent is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that validation split is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that attention mask is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that token embedding is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that loss function is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that training epoch is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that model checkpoint is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that dropout is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that batch normalization is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that hidden state is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that skip connections is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "Some people argue that fully connected layer is useful, while others disagree.", "label": "DISCUSSION"}
+{"text": "On the other hand, convolution can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, max pooling can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, kernel size can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, stride can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, padding can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, feature map can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, batch size can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, learning rate can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, gradient descent can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, validation split can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, attention mask can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, token embedding can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, loss function can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, training epoch can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, model checkpoint can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, dropout can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, batch normalization can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, hidden state can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, skip connections can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "On the other hand, fully connected layer can make the method less flexible.", "label": "DISCUSSION"}
+{"text": "In my opinion, convolution is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, max pooling is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, kernel size is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, stride is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, padding is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, feature map is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, batch size is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, learning rate is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, gradient descent is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, validation split is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, attention mask is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, token embedding is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, loss function is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, training epoch is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, model checkpoint is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, dropout is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, batch normalization is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, hidden state is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, skip connections is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "In my opinion, fully connected layer is more useful when the input is complex.", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around convolution?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around max pooling?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around kernel size?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around stride?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around padding?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around feature map?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around batch size?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around learning rate?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around gradient descent?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around validation split?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around attention mask?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around token embedding?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around loss function?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around training epoch?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around model checkpoint?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around dropout?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around batch normalization?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around hidden state?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around skip connections?", "label": "DISCUSSION"}
+{"text": "Any thoughts on the trade-off around fully connected layer?", "label": "DISCUSSION"}
+{"text": "The trade-off around convolution depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around max pooling depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around kernel size depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around stride depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around padding depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around feature map depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around batch size depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around learning rate depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around gradient descent depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around validation split depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around attention mask depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around token embedding depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around loss function depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around training epoch depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around model checkpoint depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around dropout depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around batch normalization depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around hidden state depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around skip connections depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "The trade-off around fully connected layer depends on which goal we value most.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how convolution behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how max pooling behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how kernel size behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how stride behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how padding behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how feature map behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how batch size behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how learning rate behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how gradient descent behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how validation split behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how attention mask behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how token embedding behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how loss function behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how training epoch behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how model checkpoint behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how dropout behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how batch normalization behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how hidden state behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how skip connections behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "A useful comparison is how fully connected layer behaves in the two approaches.", "label": "DISCUSSION"}
+{"text": "We have decided to use convolution for the final example.", "label": "DECISION"}
+{"text": "We have decided to use max pooling for the final example.", "label": "DECISION"}
+{"text": "We have decided to use kernel size for the final example.", "label": "DECISION"}
+{"text": "We have decided to use stride for the final example.", "label": "DECISION"}
+{"text": "We have decided to use padding for the final example.", "label": "DECISION"}
+{"text": "We have decided to use feature map for the final example.", "label": "DECISION"}
+{"text": "We have decided to use batch size for the final example.", "label": "DECISION"}
+{"text": "We have decided to use learning rate for the final example.", "label": "DECISION"}
+{"text": "We have decided to use gradient descent for the final example.", "label": "DECISION"}
+{"text": "We have decided to use validation split for the final example.", "label": "DECISION"}
+{"text": "We have decided to use attention mask for the final example.", "label": "DECISION"}
+{"text": "We have decided to use token embedding for the final example.", "label": "DECISION"}
+{"text": "We have decided to use loss function for the final example.", "label": "DECISION"}
+{"text": "We have decided to use training epoch for the final example.", "label": "DECISION"}
+{"text": "We have decided to use model checkpoint for the final example.", "label": "DECISION"}
+{"text": "We have decided to use dropout for the final example.", "label": "DECISION"}
+{"text": "We have decided to use batch normalization for the final example.", "label": "DECISION"}
+{"text": "We have decided to use hidden state for the final example.", "label": "DECISION"}
+{"text": "We have decided to use skip connections for the final example.", "label": "DECISION"}
+{"text": "We have decided to use fully connected layer for the final example.", "label": "DECISION"}
+{"text": "The class agreed to use convolution for this project.", "label": "DECISION"}
+{"text": "The class agreed to use max pooling for this project.", "label": "DECISION"}
+{"text": "The class agreed to use kernel size for this project.", "label": "DECISION"}
+{"text": "The class agreed to use stride for this project.", "label": "DECISION"}
+{"text": "The class agreed to use padding for this project.", "label": "DECISION"}
+{"text": "The class agreed to use feature map for this project.", "label": "DECISION"}
+{"text": "The class agreed to use batch size for this project.", "label": "DECISION"}
+{"text": "The class agreed to use learning rate for this project.", "label": "DECISION"}
+{"text": "The class agreed to use gradient descent for this project.", "label": "DECISION"}
+{"text": "The class agreed to use validation split for this project.", "label": "DECISION"}
+{"text": "The class agreed to use attention mask for this project.", "label": "DECISION"}
+{"text": "The class agreed to use token embedding for this project.", "label": "DECISION"}
+{"text": "The class agreed to use loss function for this project.", "label": "DECISION"}
+{"text": "The class agreed to use training epoch for this project.", "label": "DECISION"}
+{"text": "The class agreed to use model checkpoint for this project.", "label": "DECISION"}
+{"text": "The class agreed to use dropout for this project.", "label": "DECISION"}
+{"text": "The class agreed to use batch normalization for this project.", "label": "DECISION"}
+{"text": "The class agreed to use hidden state for this project.", "label": "DECISION"}
+{"text": "The class agreed to use skip connections for this project.", "label": "DECISION"}
+{"text": "The class agreed to use fully connected layer for this project.", "label": "DECISION"}
+{"text": "Our final choice is convolution.", "label": "DECISION"}
+{"text": "Our final choice is max pooling.", "label": "DECISION"}
+{"text": "Our final choice is kernel size.", "label": "DECISION"}
+{"text": "Our final choice is stride.", "label": "DECISION"}
+{"text": "Our final choice is padding.", "label": "DECISION"}
+{"text": "Our final choice is feature map.", "label": "DECISION"}
+{"text": "Our final choice is batch size.", "label": "DECISION"}
+{"text": "Our final choice is learning rate.", "label": "DECISION"}
+{"text": "Our final choice is gradient descent.", "label": "DECISION"}
+{"text": "Our final choice is validation split.", "label": "DECISION"}
+{"text": "Our final choice is attention mask.", "label": "DECISION"}
+{"text": "Our final choice is token embedding.", "label": "DECISION"}
+{"text": "Our final choice is loss function.", "label": "DECISION"}
+{"text": "Our final choice is training epoch.", "label": "DECISION"}
+{"text": "Our final choice is model checkpoint.", "label": "DECISION"}
+{"text": "Our final choice is dropout.", "label": "DECISION"}
+{"text": "Our final choice is batch normalization.", "label": "DECISION"}
+{"text": "Our final choice is hidden state.", "label": "DECISION"}
+{"text": "Our final choice is skip connections.", "label": "DECISION"}
+{"text": "Our final choice is fully connected layer.", "label": "DECISION"}
+{"text": "We settled on convolution after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on max pooling after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on kernel size after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on stride after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on padding after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on feature map after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on batch size after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on learning rate after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on gradient descent after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on validation split after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on attention mask after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on token embedding after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on loss function after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on training epoch after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on model checkpoint after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on dropout after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on batch normalization after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on hidden state after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on skip connections after comparing the alternatives.", "label": "DECISION"}
+{"text": "We settled on fully connected layer after comparing the alternatives.", "label": "DECISION"}
+{"text": "The decision is to keep convolution unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep max pooling unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep kernel size unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep stride unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep padding unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep feature map unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep batch size unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep learning rate unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep gradient descent unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep validation split unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep attention mask unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep token embedding unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep loss function unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep training epoch unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep model checkpoint unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep dropout unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep batch normalization unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep hidden state unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep skip connections unchanged for the next experiment.", "label": "DECISION"}
+{"text": "The decision is to keep fully connected layer unchanged for the next experiment.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with convolution.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with max pooling.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with kernel size.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with stride.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with padding.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with feature map.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with batch size.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with learning rate.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with gradient descent.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with validation split.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with attention mask.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with token embedding.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with loss function.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with training epoch.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with model checkpoint.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with dropout.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with batch normalization.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with hidden state.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with skip connections.", "label": "DECISION"}
+{"text": "After reviewing the options, we will proceed with fully connected layer.", "label": "DECISION"}
+{"text": "Everyone agreed to choose convolution as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose max pooling as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose kernel size as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose stride as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose padding as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose feature map as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose batch size as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose learning rate as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose gradient descent as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose validation split as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose attention mask as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose token embedding as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose loss function as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose training epoch as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose model checkpoint as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose dropout as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose batch normalization as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose hidden state as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose skip connections as the default for this exercise.", "label": "DECISION"}
+{"text": "Everyone agreed to choose fully connected layer as the default for this exercise.", "label": "DECISION"}
+{"text": "We have selected convolution for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected max pooling for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected kernel size for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected stride for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected padding for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected feature map for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected batch size for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected learning rate for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected gradient descent for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected validation split for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected attention mask for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected token embedding for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected loss function for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected training epoch for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected model checkpoint for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected dropout for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected batch normalization for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected hidden state for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected skip connections for the course demonstration.", "label": "DECISION"}
+{"text": "We have selected fully connected layer for the course demonstration.", "label": "DECISION"}
+{"text": "It is settled that convolution is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that max pooling is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that kernel size is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that stride is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that padding is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that feature map is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that batch size is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that learning rate is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that gradient descent is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that validation split is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that attention mask is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that token embedding is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that loss function is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that training epoch is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that model checkpoint is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that dropout is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that batch normalization is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that hidden state is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that skip connections is part of the final decision.", "label": "DECISION"}
+{"text": "It is settled that fully connected layer is part of the final decision.", "label": "DECISION"}
+{"text": "Let us go with convolution because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with max pooling because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with kernel size because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with stride because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with padding because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with feature map because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with batch size because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with learning rate because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with gradient descent because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with validation split because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with attention mask because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with token embedding because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with loss function because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with training epoch because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with model checkpoint because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with dropout because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with batch normalization because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with hidden state because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with skip connections because it fits the project requirements.", "label": "DECISION"}
+{"text": "Let us go with fully connected layer because it fits the project requirements.", "label": "DECISION"}
+{"text": "Please review convolution before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review max pooling before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review kernel size before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review stride before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review padding before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review feature map before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review batch size before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review learning rate before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review gradient descent before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review validation split before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review attention mask before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review token embedding before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review loss function before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review training epoch before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review model checkpoint before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review dropout before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review batch normalization before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review hidden state before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review skip connections before the next class.", "label": "ACTION_ITEM"}
+{"text": "Please review fully connected layer before the next class.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on convolution by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on max pooling by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on kernel size by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on stride by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on padding by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on feature map by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on batch size by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on learning rate by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on gradient descent by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on validation split by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on attention mask by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on token embedding by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on loss function by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on training epoch by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on model checkpoint by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on dropout by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on batch normalization by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on hidden state by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on skip connections by Friday.", "label": "ACTION_ITEM"}
+{"text": "Submit your notes on fully connected layer by Friday.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains convolution.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains max pooling.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains kernel size.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains stride.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains padding.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains feature map.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains batch size.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains learning rate.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains gradient descent.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains validation split.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains attention mask.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains token embedding.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains loss function.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains training epoch.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains model checkpoint.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains dropout.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains batch normalization.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains hidden state.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains skip connections.", "label": "ACTION_ITEM"}
+{"text": "Make sure your lab report explains fully connected layer.", "label": "ACTION_ITEM"}
+{"text": "Remember to check convolution before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check max pooling before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check kernel size before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check stride before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check padding before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check feature map before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check batch size before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check learning rate before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check gradient descent before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check validation split before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check attention mask before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check token embedding before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check loss function before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check training epoch before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check model checkpoint before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check dropout before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check batch normalization before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check hidden state before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check skip connections before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Remember to check fully connected layer before you upload the assignment.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on convolution before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on max pooling before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on kernel size before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on stride before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on padding before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on feature map before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on batch size before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on learning rate before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on gradient descent before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on validation split before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on attention mask before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on token embedding before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on loss function before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on training epoch before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on model checkpoint before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on dropout before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on batch normalization before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on hidden state before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on skip connections before class.", "label": "ACTION_ITEM"}
+{"text": "Everyone should complete the exercise on fully connected layer before class.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about convolution to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about max pooling to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about kernel size to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about stride to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about padding to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about feature map to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about batch size to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about learning rate to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about gradient descent to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about validation split to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about attention mask to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about token embedding to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about loss function to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about training epoch to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about model checkpoint to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about dropout to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about batch normalization to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about hidden state to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about skip connections to the course portal.", "label": "ACTION_ITEM"}
+{"text": "After the lecture, upload your worksheet about fully connected layer to the course portal.", "label": "ACTION_ITEM"}
+{"text": "You need to revise convolution before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise max pooling before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise kernel size before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise stride before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise padding before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise feature map before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise batch size before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise learning rate before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise gradient descent before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise validation split before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise attention mask before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise token embedding before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise loss function before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise training epoch before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise model checkpoint before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise dropout before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise batch normalization before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise hidden state before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise skip connections before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "You need to revise fully connected layer before the upcoming quiz.", "label": "ACTION_ITEM"}
+{"text": "Read the section about convolution and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about max pooling and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about kernel size and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about stride and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about padding and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about feature map and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about batch size and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about learning rate and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about gradient descent and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about validation split and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about attention mask and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about token embedding and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about loss function and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about training epoch and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about model checkpoint and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about dropout and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about batch normalization and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about hidden state and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about skip connections and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Read the section about fully connected layer and bring one example to class.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on convolution to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on max pooling to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on kernel size to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on stride to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on padding to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on feature map to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on batch size to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on learning rate to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on gradient descent to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on validation split to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on attention mask to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on token embedding to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on loss function to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on training epoch to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on model checkpoint to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on dropout to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on batch normalization to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on hidden state to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on skip connections to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Send your finished work on fully connected layer to your group leader.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of convolution.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of max pooling.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of kernel size.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of stride.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of padding.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of feature map.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of batch size.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of learning rate.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of gradient descent.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of validation split.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of attention mask.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of token embedding.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of loss function.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of training epoch.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of model checkpoint.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of dropout.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of batch normalization.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of hidden state.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of skip connections.", "label": "ACTION_ITEM"}
+{"text": "Before next week, prepare a short explanation of fully connected layer.", "label": "ACTION_ITEM"}
+{"text": "There will be a short quiz on the current unit at the start of next class.", "label": "INFORMATION"}
+{"text": "There will be a short quiz on kernel size and stride at the start of next class.", "label": "INFORMATION"}
+{"text": "There will be a short quiz on the material from today's lecture at the start of next class.", "label": "INFORMATION"}
+{"text": "There will be a short quiz on the first three chapters at the start of next class.", "label": "INFORMATION"}
+{"text": "There will be a short quiz on the examples from the lab at the start of next class.", "label": "INFORMATION"}
+{"text": "A quiz covering the current unit is scheduled for Thursday.", "label": "INFORMATION"}
+{"text": "A quiz covering kernel size and stride is scheduled for Thursday.", "label": "INFORMATION"}
+{"text": "A quiz covering the material from today's lecture is scheduled for Thursday.", "label": "INFORMATION"}
+{"text": "A quiz covering the first three chapters is scheduled for Thursday.", "label": "INFORMATION"}
+{"text": "A quiz covering the examples from the lab is scheduled for Thursday.", "label": "INFORMATION"}
+{"text": "The instructor announced a quiz about the current unit for the next class.", "label": "INFORMATION"}
+{"text": "The instructor announced a quiz about kernel size and stride for the next class.", "label": "INFORMATION"}
+{"text": "The instructor announced a quiz about the material from today's lecture for the next class.", "label": "INFORMATION"}
+{"text": "The instructor announced a quiz about the first three chapters for the next class.", "label": "INFORMATION"}
+{"text": "The instructor announced a quiz about the examples from the lab for the next class.", "label": "INFORMATION"}
+{"text": "A short quiz on the current unit will take place during next week's session.", "label": "INFORMATION"}
+{"text": "A short quiz on kernel size and stride will take place during next week's session.", "label": "INFORMATION"}
+{"text": "A short quiz on the material from today's lecture will take place during next week's session.", "label": "INFORMATION"}
+{"text": "A short quiz on the first three chapters will take place during next week's session.", "label": "INFORMATION"}
+{"text": "A short quiz on the examples from the lab will take place during next week's session.", "label": "INFORMATION"}
+{"text": "A convolution applies the same filter to nearby regions of an input.", "label": "INFORMATION"}
+{"text": "Max pooling retains the strongest response within each small region.", "label": "INFORMATION"}
+{"text": "Parameter sharing lets one filter reuse the same weights across locations.", "label": "INFORMATION"}
+{"text": "A dense layer connects each input feature to every output unit.", "label": "INFORMATION"}
+{"text": "Valid padding adds no extra border values around the input.", "label": "INFORMATION"}
+{"text": "Deeper network layers can represent more complex patterns.", "label": "INFORMATION"}
+{"text": "A hidden state carries information from earlier time steps.", "label": "INFORMATION"}
+{"text": "Dropout temporarily disables selected units during training.", "label": "INFORMATION"}
+{"text": "Batch normalization rescales activations using batch statistics.", "label": "INFORMATION"}
+{"text": "Stride determines the distance the filter moves between positions.", "label": "INFORMATION"}
+{"text": "The learning rate controls the size of each parameter update.", "label": "INFORMATION"}
+{"text": "A validation split holds examples aside for model evaluation.", "label": "INFORMATION"}
+{"text": "An attention mask identifies which tokens the model should ignore.", "label": "INFORMATION"}
+{"text": "Token embeddings map words into vectors used by the model.", "label": "INFORMATION"}
+{"text": "Cross entropy measures the difference between predicted and correct classes.", "label": "INFORMATION"}
+{"text": "A residual connection adds a block's input to its output.", "label": "INFORMATION"}
+{"text": "Recall measures how many of the actual positive examples were found.", "label": "INFORMATION"}
+{"text": "One training epoch is a complete pass through the training examples.", "label": "INFORMATION"}
+{"text": "A feature map contains the values produced by a convolutional filter.", "label": "INFORMATION"}
+{"text": "Regularization discourages overly complex models and can reduce overfitting.", "label": "INFORMATION"}

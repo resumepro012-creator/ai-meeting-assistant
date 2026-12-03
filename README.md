@@ -73,8 +73,11 @@ elsewhere, set `VITE_API_BASE_URL` (see `.env.example`).
 **Terminal A — backend** (from `backend/`):
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+On Windows, keep `--reload` disabled when using the meeting bot: Uvicorn's reload
+mode uses an event loop that cannot launch Playwright's browser process.
 
 - API: http://localhost:8000
 - Swagger UI: http://localhost:8000/docs
@@ -99,6 +102,13 @@ transcript.
 A transcript of an actual lecture is **required for the text upload path to say anything real** — the
 pipeline only ever reports what is literally in the transcript. There is a worked example at
 `backend/tests/data/sample_lecture.vtt` you can upload straight from the UI.
+
+For a live session, join with the assistant bot and confirm you are authorized to record and have
+informed participants. The app captures **all Windows speaker output** (not only meeting audio),
+transcribes it locally in 8-second windows, and displays classified transcript segments, quiz and
+other announcements, and a rolling summary. The full WAV is still processed after class for final
+notes. The live path uses the configured local `faster-whisper` model; model weights are cached
+locally after first use.
 
 ### 3.1 Seeding a demo account
 
@@ -184,10 +194,19 @@ because the dev proxy only forwards `/api`.
 ### 4.4 Classifier evaluation (the only place a score is reported)
 
 ```powershell
+.\.venv\Scripts\python.exe scripts\train_classifier.py --generate-data
 .\.venv\Scripts\python.exe scripts\evaluate_classifier.py            # active backend
 .\.venv\Scripts\python.exe scripts\evaluate_classifier.py --backend baseline
+.\.venv\Scripts\python.exe scripts\evaluate_classifier.py --backend trained
 .\.venv\Scripts\python.exe scripts\evaluate_classifier.py --json report.json
 ```
+
+The training command creates `app/ml/data/segment_training.jsonl` with 200 sentences for each of the
+five labels (`QUESTION`, `INFORMATION`, `DISCUSSION`, `DECISION`, `ACTION_ITEM`; 1,000 total), trains
+the local word-and-bigram Naive Bayes classifier, and saves its model to
+`app/ml/data/segment_classifier.json`. It checks the requested 70% threshold against the existing
+39 hand-labeled development segments. Quiz notices are classified as `INFORMATION` at the segment
+level, then separately extracted as `Quiz` announcements and retained verbatim in the summary.
 
 Measures whichever classifier is actually active against the hand-labelled dev segments in
 `tests/data/labelled_segments.jsonl`, printing accuracy, macro F1, per-class precision/recall/F1/support
@@ -195,10 +214,12 @@ and a real confusion matrix. The printed `method` line says which implementation
 
 Measured baseline (`baseline-pattern-v1`, 39 segments): **accuracy 0.9231 (36/39), macro F1 0.9137** —
 the three misses are DISCUSSION segments read as QUESTION (2) and INFORMATION (1).
+The trained classifier (`trained-naive-bayes-v1`) scored **0.8205 (32/39)** on this same development
+set after training on the generated dataset.
 
-This is a small, hand-authored **development** set, not a benchmark, and it is the same material the
-baseline's patterns were tuned against. The score proves internal consistency and regression safety; it
-does **not** establish generalisation, and it must always be quoted together with its method string.
+The training examples are synthetic and the hand-authored evaluation set is small; neither score is a
+benchmark or a guarantee of real-world accuracy. The development set has been used to check and refine
+this classifier, so it is not an untouched test set. Always quote the score with its method string.
 `--backend real` exits non-zero with an actionable message when the Transformer isn't installed, rather
 than silently scoring the baseline.
 
@@ -211,11 +232,11 @@ npm run build       # tsc -b && vite build
 
 ---
 
-## 5. Optional: real model backends
+## 5. Optional: pretrained model backends
 
-The backend runs end-to-end with **zero model downloads** by default. Its built-in baselines are
-deterministic and labelled as such in every response, so a baseline result can never be mistaken for a
-trained-model result. To enable the real models:
+The trained segment classifier is included in the repository and runs on CPU without downloads. With
+`SEGMENT_CLASSIFIER_BACKEND=auto`, it is preferred over the optional zero-shot model and rule baseline.
+To enable pretrained speech-to-text and summarization models:
 
 ```powershell
 cd backend
@@ -231,12 +252,13 @@ Then in `backend/.env`:
 ```ini
 STT_BACKEND=whisper            # or: auto
 WHISPER_MODEL=base             # tiny | base | small | medium | large-v3
-SEGMENT_CLASSIFIER_BACKEND=real # or: auto
+SEGMENT_CLASSIFIER_BACKEND=real # auto | trained | baseline | real
 SUMMARIZER_BACKEND=real        # or: auto
 ```
 
-`auto` = use the real model **if its library is installed**, otherwise fall back to the baseline and
-say so. `real` = require it. `baseline` = always use the built-in deterministic path.
+`auto` = trained classifier, then the transformer if its libraries are installed, then the rule
+baseline. `trained` = require the included supervised classifier. `real` = require the zero-shot
+transformer. `baseline` = always use the deterministic pattern classifier.
 
 ### Which implementation actually ran?
 
@@ -245,7 +267,7 @@ Every response records the method string, and `GET /api/health` reports availabi
 | Stage | Baseline (always available) | Real model |
 |---|---|---|
 | Speech-to-text | `transcript-parser` (uploaded caption files) | `faster-whisper:<model>` |
-| Segment classification | `baseline-pattern-v1` | `zero-shot:<hf-model-id>` |
+| Segment classification | `baseline-pattern-v1` | `trained-naive-bayes-v1` or `zero-shot:<hf-model-id>` |
 | Summarization | `extractive-textrank-lite-v1` (verbatim sentences only) | `abstractive:<hf-model-id>` |
 | Announcements / action items | `rules-v1` (grounded regex extraction) | — |
 
@@ -268,7 +290,8 @@ never implies a model ran when it didn't.
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080` (7 days) | Token lifetime |
 | `UPLOAD_DIR` | `./data/uploads` | Where recordings are stored |
 | `MAX_UPLOAD_MB` | `200` | Upload size cap |
-| `STT_BACKEND` / `SEGMENT_CLASSIFIER_BACKEND` / `SUMMARIZER_BACKEND` | `auto` | `auto` \| `real` \| `baseline` |
+| `STT_BACKEND` / `SUMMARIZER_BACKEND` | `auto` | `auto` \| `real` \| `baseline` |
+| `SEGMENT_CLASSIFIER_BACKEND` | `auto` | `auto` \| `trained` \| `real` \| `baseline` |
 | `WHISPER_MODEL` | `base` | Whisper size when STT is real |
 | `HF_HOME` | *unset* | Optional Hugging Face cache location |
 | `UNIVERSITY_EMAIL_DOMAINS` | *empty* | Comma-separated approved university domains, e.g. `uog.edu.pk,cs.uog.edu.pk`. **No domain is hardcoded** — you decide. Empty means "no restriction". |
@@ -349,6 +372,9 @@ every class/lecture route is scoped to the owning student.
 | `POST` | `/auth/reset-password` | `{token, password}` → rotates `token_version`, revoking every earlier token |
 | `GET` | `/auth/me` | Current student (used to validate a restored token) |
 | `GET` | `/meetings/policy` | Why a given meeting link can't be auto-joined, which access controls apply, and the permitted alternative. Requires a verified account |
+| `POST` | `/meetings/recording/start?course_id=…&recording_consent=true` | Start authorized system-audio recording and live local transcription |
+| `GET` | `/meetings/recording/live` | Current live transcript, labels, announcements, and summary |
+| `POST` | `/meetings/recording/stop` | Finalize WAV and queue full lecture processing |
 | `POST` · `GET` | `/classes` | Create a class / list my classes |
 | `GET` | `/classes/{id}` | One class |
 | `GET` | `/classes/{id}/lectures` | Recordings uploaded to a class |
@@ -454,11 +480,10 @@ This section is deliberately blunt so the project is never over-claimed.
   university account and upload the authorized recording/transcript. Every platform reports
   `automatedJoinSupported: false`, with a regression test guarding that. Live capture is Phase 8 and
   remains intentionally unimplemented.
-- **No trained model.** The classifier/summarizer are pretrained/foundational or deterministic baselines.
-  Nothing in this repo was fine-tuned, and no accuracy figure is claimed beyond the one measured dev-set
-  score in §4.4 (which reports its method string alongside it).
-- **Default run uses baselines**, labelled as such in the API. Real Whisper/Transformer output requires
-  the opt-in install in §5.
+- The segment classifier is trained from the synthetic 1,000-sentence dataset described in §4.4; its
+  measured dev-set accuracy and limitations are documented there. The summary generator remains
+  extractive by default, so summary sentences are grounded in the transcript.
+- Real Whisper/Transformer output requires the opt-in install in §5.
 - The frontend theme preference (Settings) is still a placeholder; only the dark theme exists.
 - No n8n workflow (optional in the brief, not required).
 
